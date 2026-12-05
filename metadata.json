@@ -1,0 +1,6 @@
+{
+  "name": "STUDYMATE AI",
+  "description": "Your Personal AI-Powered Learning Companion. Understand, summarize, quiz, and plan your academic studies using Google Gemini AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
