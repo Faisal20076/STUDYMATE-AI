@@ -78,6 +78,11 @@ async function postJson<T>(
     const data = await parseJsonSafe(response);
     if (!response.ok) {
       const serverMsg = typeof data?.error === 'string' && data.error ? data.error : null;
+      if (response.status === 413 && !serverMsg) {
+        throw new Error(
+          'The submitted payload exceeds the server request size limit (4.5 MB on Vercel serverless deployments). Please use a smaller section.'
+        );
+      }
       throw new Error(serverMsg || `Request failed with status ${response.status}.`);
     }
     if (!data) {
@@ -119,6 +124,11 @@ export async function extractTextFromFile(
     const data = await parseJsonSafe(response);
     if (!response.ok) {
       const serverMsg = typeof data?.error === 'string' && data.error ? data.error : null;
+      if (response.status === 413 && !serverMsg) {
+        throw new Error(
+          'This file exceeds the 4.5 MB upload limit on Vercel serverless deployments. Please upload a smaller PDF or split it into smaller parts.'
+        );
+      }
       throw new Error(serverMsg || `Failed to extract text from the uploaded file (status ${response.status}).`);
     }
 
